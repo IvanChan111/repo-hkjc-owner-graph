@@ -8,6 +8,9 @@
 - `owner_graph.db` — 圖譜資料庫（由 `seed.py` 生成）
 - `seed.py` — 種子資料：已知八大陣營（錶、開心、正本、老撾、精算、包裝、美麗、先生）
 - `query.py` — 查詢示範（26/12/2026 沙田節錄名單）
+- `generate_graph.py` — 由資料庫生成互動關係圖 `graph.html`（圓圈＝節點、線＝邊；
+  圓圈位置唔儲存，開頁時用力導向佈局即時計；可按陣營篩選、拖動、縮放、撳節點睇關係）
+- `owner_graph_colab.ipynb` — Colab 筆記本（clone → seed → query）
 
 ## Schema
 - `nodes(id, type, name, notes)`：type = `person` 個人馬主、`syndicate` 團體、
@@ -21,8 +24,9 @@
 
 ## 點跑
 ```bash
-python3 seed.py    # 重建資料庫（會覆寫 owner_graph.db）
-python3 query.py   # 跑示範查詢
+python3 seed.py            # 重建資料庫（會覆寫 owner_graph.db）
+python3 query.py           # 跑示範查詢
+python3 generate_graph.py  # 生成互動關係圖 graph.html，用瀏覽器開
 ```
 `query.py` 核心函數：
 - `group_runners(runners)`：俾出賽名單 `[{race,no,name,owner}]`，回三層分組
