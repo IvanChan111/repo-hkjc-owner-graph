@@ -11,6 +11,14 @@
 - `generate_graph.py` — 由資料庫生成互動關係圖 `graph.html`（圓圈＝節點、線＝邊；
   圓圈位置唔儲存，開頁時用力導向佈局即時計；可按陣營篩選、拖動、縮放、撳節點睇關係）
 - `owner_graph_colab.ipynb` — Colab 筆記本（clone → seed → query）
+- `winning_rating_scan.py` — 贏馬評分提示掃描：掃全日出賽馬，比較今場評分同
+  上次贏馬／入位評分，分第一層（剛跌返落贏馬評分）、第二層（已低過＋上仗接近）、
+  補充層（剛跌穿入位評分＋上仗接近）。用法：
+  `python3 winning_rating_scan.py 2026/12/26 ST 11`（日期、場地、場數）
+- `rating_backtest.py` — 回測上面訊號（預設2026年12月七個賽日）：
+  讀賽果頁同往績頁，用賽前資料分類再對返名次。2026-12-25回測764匹：
+  淨低過入位評分太闊（318匹，勝出7.9%）；剛跌穿入位評分＋上仗接近
+  19匹3勝5入位，樣本細，只作補充。
 
 ## Schema
 - `nodes(id, type, name, notes)`：type = `person` 個人馬主、`syndicate` 團體、
