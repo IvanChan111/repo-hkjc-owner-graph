@@ -31,10 +31,11 @@ def edge(src, dst, relation, verified=1, source=None, note=None):
 
 S1220 = "2026-12-20列同主馬時核對（on.cc／星島馬經），記錄於memory/topics/horse-racing-analysis.md"
 S1223 = "2026-12-23核對（維基／星島馬經），記錄於memory/topics/horse-racing-analysis.md"
+S1226 = "2026-12-26核對（維基王華湘家族條目／星島馬經），Ivan提問後查證"
 
 # ---- 陣營 ----
 camps = {n: node("camp", n) for n in
-         ["錶系", "開心系", "正本系", "老撾系", "精算系", "包裝系", "美麗系", "先生系"]}
+         ["錶系", "開心系", "正本系", "老撾系", "精算系", "包裝系", "美麗系", "先生系", "安系"]}
 
 def person(name, camp=None, source=S1220):
     p = node("person", name)
@@ -125,6 +126,16 @@ sld = person("史立德", "先生系", S1223); shm = person("史昊洺", "先生
 edge(sld, shm, "parent_of", 1, S1223)
 horse("堅先生", sld, "先生系", S1223); horse("醒先生", shm, "先生系", S1223)
 horse("駿先生", shm, "先生系", S1223)
+
+# ---- 安系（王忠秣家族：王忠秣與王呂珍娣夫婦、女兒王賢敏、兒子王賢訊）----
+wzb = person("王忠秣", "安系", S1226); wlz = person("王呂珍娣", "安系", S1226)
+wym = person("王賢敏", "安系", S1226); wyx = person("王賢訊", "安系", S1226)
+edge(wzb, wlz, "spouse", 1, S1226)
+edge(wzb, wym, "parent_of", 1, S1226); edge(wzb, wyx, "parent_of", 1, S1226)
+edge(wlz, wym, "parent_of", 1, S1226); edge(wlz, wyx, "parent_of", 1, S1226)
+horse("安騁", wym, "安系", S1226); horse("安路", wym, "安系", S1226)
+horse("安泰", wlz, "安系", S1226); horse("安都", wzb, "安系", S1226)
+horse("安遇", wyx, "安系", S1226)
 
 # ---- 練馬師節點示範（部署角度預留）----
 for t in ["文家良", "蔡約翰", "沈集成", "桂福特", "姚本輝", "甘敏斯"]:
