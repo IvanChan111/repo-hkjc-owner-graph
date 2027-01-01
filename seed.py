@@ -205,6 +205,18 @@ for _name,_date,_venue,_race,_owner in WINS_20261229:
     for _o in _owner_nodes(_owner):
         edge(_o,_h,"owns",1,f"{_date}馬會賽果／馬匹往績頁馬主（2026-12-30查閱）")
 
+# ---- 2027-01-01核實：美麗系郭浩泉一家（星島2026-12-31「美麗系四駒元旦出擊」）----
+# 郭浩泉係郭少明兒子、江鈺琪係其太太；「美麗星晨」「爆出美麗」「美麗力量」
+# 連同「一起美麗」同屬美麗系（之前「美麗星晨」郭家關係標未核實，現核實）。
+S0101 = "星島頭條2026-12-31「美麗系四駒元旦出擊」（2027-01-01查閱）"
+khq = person("郭浩泉", "美麗系", S0101); kyk = person("江鈺琪", "美麗系", S0101)
+edge(ksm, khq, "parent_of", 1, S0101); edge(khq, kyk, "spouse", 1, S0101)
+horse("美麗星晨", khq, "美麗系", S0101); horse("雙子美麗", khq, "美麗系", S0101)
+horse("雙子美麗", kyk, "美麗系", S0101)
+for _syn, _h in [("爆美麗團體", "爆出美麗"), ("靚得開心團體", "美麗力量")]:
+    _s = syndicate(_syn, "美麗系", S0101, note="星島列為美麗系出賽馬所屬團體")
+    horse(_h, _s, "美麗系", S0101)
+
 con.commit()
 for tbl in ["nodes", "edges", "wins"]:
     print(tbl, cur.execute(f"SELECT COUNT(*) FROM {tbl}").fetchone()[0])
